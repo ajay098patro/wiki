@@ -1,0 +1,17 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Encyclopedia
+{% endblock %}
+
+{% block body %}
+    <h1>All Page</h1>
+    <h2>same heading</h2>
+
+    <ul>
+        {% for i in entries %}
+            <li><a href="{% url 'entry' i%}">{{i}}</a></li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

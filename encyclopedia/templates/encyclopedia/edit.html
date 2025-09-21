@@ -1,0 +1,26 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    editing {{title}}
+{% endblock %}
+
+{% block body %}
+    <h1>editing {{ title }}</h1>
+
+<form method="post" action="{% url 'edit' title %}" onsubmit="return confirmSubmit()">
+    {% csrf_token %}
+    
+    <label for="title">Title:</label><br>
+    <input type="text" id="title" name="title" value="{{ title }}" readonly>
+
+    <label for="content">Content (Markdown):</label><br>
+    <textarea id="content" name="content" rows="10" cols="80" required>{{ content }}</textarea><br><br>
+
+    <button type="submit">Save Page</button>
+</form>
+
+
+    <br>
+    <a href="{% url 'index' %}">Return to homepage</a>
+
+{% endblock %}
